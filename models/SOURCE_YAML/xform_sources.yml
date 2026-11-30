@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: xform_xform
+    database: "{{env_var('DBT_DOMAIN')}}_xform"
+    schema: xform
+    tables:
+        - name: truncate_s3_folder

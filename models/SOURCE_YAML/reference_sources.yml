@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+
+  - name: reference_ods
+    database: "{{env_var('DBT_DOMAIN')}}_REFERENCE"
+    schema: ODS
+    tables:
+      - name: ST_LIFT_CNT_SRC_VW
+      - name: st_fleet_health_writeup
+      - name: ST_SITE_CONFIG
+
+  - name: reference_lnd
+    database: "{{env_var('DBT_DOMAIN')}}_REFERENCE"
+    schema: LND
+    tables:
+      - name: st_site_config
+      - name: st_config_attr

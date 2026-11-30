@@ -1,0 +1,9 @@
+gitactions/*
+target/
+dbt_packages/
+logs/
+CODEOWNERS
+.sqlfluff
+package-lock.yml
+
+

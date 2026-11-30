@@ -1,0 +1,58 @@
+{{ config(
+    materialized='incremental',
+    unique_key='DIM_SMART_TRUCK_EVENT_KEY',
+    merge_exclude_columns  = ['CREATE_DTM'],
+    pre_hook = "{{update_job_run_detail('SMARTTRUCK_EVENT', 'COMPLETED', 'INPROGRESS')}}",
+    post_hook = ["{{merge_into_dim_event_using_assoc_event_load_vw()}}","{{update_job_run_detail('SMARTTRUCK_EVENT','INPROGRESS' ,'COMPLETED')}}"],
+    ) 
+}}
+
+WITH load_view AS (
+    SELECT
+        "DIM_SMART_TRUCK_EVENT_KEY",
+        "EVENT_ID",
+        "DIM_SMART_TRUCK_SRCE_SYSTEM_KEY",
+        "ARM_LIFT_DIM_DATE_KEY",
+        "ARM_LIFT_DTM",
+        "LATITUDE",
+        "LONGITUDE",
+        "DIM_VEHICLE_KEY",
+        "VEHICLE_NO",
+        CAST("VEHICLE_DIM_ORG_SITE_KEY" AS VARCHAR(10)) AS VEHICLE_DIM_ORG_SITE_KEY,
+        CAST("VEHICLE_DIM_COLLECT_LOB_KEY" AS VARCHAR(10)) AS VEHICLE_DIM_COLLECT_LOB_KEY ,
+        "SCHEDULE_ID",
+        CAST("SCHEDULE_DIM_ORG_SITE_KEY" AS VARCHAR(10)) AS SCHEDULE_DIM_ORG_SITE_KEY,
+        "RTE_ID",
+        CAST("RTE_MATERIAL_CATEGORY" AS VARCHAR(50)) AS RTE_MATERIAL_CATEGORY,
+        CAST("RTE_DIM_COLLECT_LOB_KEY" AS VARCHAR(10)) AS RTE_DIM_COLLECT_LOB_KEY,
+        "OCS_RTE_ID",
+        CAST("OCS_RTE_MATERIAL" AS VARCHAR(50)) AS OCS_RTE_MATERIAL,
+        "ASSOC_CUST_UNIQUE_NO",
+        "ASSOC_DIM_CUST_AGRMT_KEY",
+        CAST("ASSOC_COMPNY_CD" AS VARCHAR(3)) AS ASSOC_COMPNY_CD,
+        "ASSOC_CUST_NBR",
+        "ASSOC_CUST_NAME",
+        "ASSOC_CUST_ADDR",
+        "ASSOC_CNTNR_NUM",
+        CAST("ASSOC_SRVC_CD" AS VARCHAR(3)) AS ASSOC_SRVC_CD,
+        "ASSOC_SRVC_ID",
+        "ASSOC_CUST_MATERIAL_CATEGORY",
+        CAST("ASSOC_CUST_DIM_COLLECT_LOB_KEY" AS VARCHAR(10)) AS ASSOC_CUST_DIM_COLLECT_LOB_KEY,
+        CAST("ASSOC_CUST_DIM_ORG_SITE_KEY" AS VARCHAR(10)) AS ASSOC_CUST_DIM_ORG_SITE_KEY,
+        "ASSOC_DIM_SMART_TRUCK_SRCE_SYSTEM_KEY",
+        "MODIFY_DTM" AS "CREATE_DTM",
+        "MODIFY_DTM",
+        "ASSOC_CONFIDENCE_LEVEL",
+        "ASSOC_CONFIDENCE_FLAG",
+        "EVENT_URL",
+        "ASSOC_PARCEL_ID",
+        "ASSOC_COLLECT_INFO",
+        "DRIVER_ID",
+        CAST("OCS_SUB_LOB" AS VARCHAR(20)) AS "SUB_LOB_CD"
+
+    FROM {{ source('datamart_operations', 'DIM_SMART_TRUCK_EVENT_LOAD_VW') }}
+)
+
+SELECT * FROM load_view
+
+

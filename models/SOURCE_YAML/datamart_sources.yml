@@ -1,0 +1,19 @@
+version: 2
+sources:
+  - name: datamart_operations
+    database: "{{env_var('DBT_DOMAIN')}}_datamart"
+    schema: operations
+    tables:
+      - name: fct_smart_truck_events_load_vw
+      - name: fct_smart_truck_events
+      - name: fct_smart_truck_audit_backlog_load_vw
+      - name: fct_smart_truck_contam_montrg_load_vw
+      - name: fct_smart_truck_contam_montrg
+      - name: fct_smart_truck_funnel_dtl_load_vw
+      - name: fct_smart_truck_funnel_dtl
+      - name: DIM_SMART_TRUCK_EXTERNAL_ASSOC_EVENT_LOAD_VW
+      - name: DIM_SMART_TRUCK_EVENT_LOAD_VW
+      - name: DIM_SMART_TRUCK_REVIEWED_EVENT_LOAD_VW
+      - name: DIM_SMART_TRUCK_EVENT_MEDIA_LOAD_VW
+      - name: DIM_SNAPSHOT_INCIDENT_LOAD_VW
+

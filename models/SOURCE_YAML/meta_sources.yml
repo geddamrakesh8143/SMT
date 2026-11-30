@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+
+  - name: meta_data_monitor
+    database: "{{env_var('DBT_DOMAIN')}}_meta"
+    schema: data_monitor
+    tables:
+      - name: JOB_RUN_DETAIL
+  - name: meta_public
+    database: "{{env_var('DBT_DOMAIN')}}_meta"
+    schema: public
+    tables:
+      - name: 'seq_mat_load_log'
+        identifier: 'SEQ_MAT_LOAD_LOG.NEXTVAL'

@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: salesforce_ods
+    database: "{{env_var('DBT_DOMAIN')}}_salesforce"
+    schema: ods
+    tables:
+        - name: target_task_vw
+        - name: target_opportunity_vw
+        - name: target_account_vw
+        - name: target_event_vw

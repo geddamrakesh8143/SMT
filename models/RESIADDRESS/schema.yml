@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: dim_customer_material_occurs
+    description: "Checks if the table has data."
+    tests:
+      - not_empty:
+          severity: error

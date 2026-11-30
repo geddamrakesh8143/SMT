@@ -1,0 +1,57 @@
+
+version: 2
+sources:
+  - name: 3rdeye_ods
+    database: "{{env_var('DBT_DOMAIN')}}_3rdeye"
+    schema: ods
+    tables:
+      - name: EVENTS
+      - name: smart_truck_outbound_schedule_load_r
+      - name: smart_truck_outbound_schedule_load_c
+      - name: smart_truck_outbound_cust_stop_load_vw_c
+      - name: smart_truck_outbound_cust_stop_load_vw_r
+      - name: smart_truck_outbound_cust_stop_resi_routes
+      - name: smart_truck_outbound_cust_stop_load_vw_r_mart
+      - name: st_config_attr
+      - name: outbound_st_customer_stop
+      
+  - name: 3rdeye_stg
+    database: "{{env_var('DBT_DOMAIN')}}_3rdeye"
+    schema: stg
+    tables:
+      - name: fleet_report_vw_src
+      - name: TEMP_SMT01_EVENTS_VW
+      - name: TEMP_SMT01_EXTERNAL_EVENTS_VW
+      - name: TEMP_SMT01_EVENTS_SLVT_VW
+      - name: TEMP_SMT01_EVENTS_MEDIA_VW
+      - name: TEMP_SMT01_REVIEWED_EVENTS_VW
+      - name: TEMP_SMT01_EVENTS_ASSOC_VW
+      - name: fct_smart_truck_outbound_slvt_cust_container_vw
+      - name: smarttruck_3e_event_subscription_rdm_load
+      - name: SMARTTRUCK_3E_EVENT_SUBSCRIPTION
+      - name: resi_aae_outbound_smarttruck
+      - name: outbound_st_schedule
+      - name: outbound_st_customer_stop
+      - name: smarttruck_eadm_assoc
+      - name: outbound_schedule_date_query_vw
+      - name: SMARTTRUCK_CONFIG_SLVT_LIVE
+      - name: ST_SITE_CONFIG_SLVT_LOAD_VW
+      - name: SMARTTRUCK_CONFIG_DIGITAL_LIVE
+      - name: SMARTTRUCK_CONFIG_AUDIT_LIVE
+      - name: st_site_sublob_material_config_load_vw
+      - name: ST_SITE_CONFIG_AUDIT_LIVE_LOAD_VW
+      - name: ST_SITE_CONFIG_DIGITAL_LIVE_LOAD_VW
+      - name: smarttruck_config_slvt_live
+      - name: smarttruck_config_digital_live
+      - name: smarttruck_config_audit_live
+      - name: st_site_config_slvt_load_vw
+      - name: st_site_config_digital_live_load_vw
+      - name: st_site_config_audit_live_load_vw
+      
+  - name: 3rdeye_lnd
+    database: "{{env_var('DBT_DOMAIN')}}_3rdeye"
+    schema: lnd
+    tables:
+      - name: SMARTTRUCK_CONFIG_LIVE
+      - name: smarttruck_3e_event_subscription_rdm_load
+      - name: SMARTTRUCK_3E_EVENT_SUBSCRIPTION
